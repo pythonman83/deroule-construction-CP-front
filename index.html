@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Guide pédagogique complet pour construire l'application CHRONO PRESTIGE — Formation DWWM Niveau 5, CCP 1, attendus officiels 2026. Déroulé pas à pas, de zéro à la présentation jury." />
+  <meta name="keywords" content="DWWM, développeur web, CCP1, titre professionnel niveau 5, guide pédagogique, Bootstrap 5, HTML5, CSS3, JavaScript, MODE 83" />
+  <meta name="author" content="MODE 83 — Formation Numérique" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mode83.fr/guides/chrono-prestige-dwwm" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Guide CHRONO PRESTIGE — Construire une boutique luxe de A à Z | DWWM 2026" />
+  <meta property="og:description" content="Déroulé pédagogique complet pour réaliser une application e-commerce de haute horlogerie. Formation DWWM Niveau 5, CCP 1 — MODE 83." />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="MODE 83 — Centre de Formation Numérique" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Guide CHRONO PRESTIGE — DWWM CCP1 2026" />
+  <meta name="twitter:description" content="Construisez une boutique de luxe de A à Z — Formation DWWM Niveau 5." />
+
+  <!-- Preconnect pour les ressources externes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "Guide de Construction CHRONO PRESTIGE — DWWM CCP1 2026",
+    "description": "Déroulé pédagogique complet, étape par étape, pour construire une application web de haute horlogerie de luxe. Destiné aux stagiaires préparant le CCP 1 du titre professionnel DWWM Niveau 5.",
+    "educationalLevel": "Niveau 5 (Bac+2)",
+    "educationalUse": "Instruction",
+    "audience": {
+      "@type": "EducationalAudience",
+      "educationalRole": "student"
+    },
+    "inLanguage": "fr",
+    "provider": {
+      "@type": "Organization",
+      "name": "MODE 83",
+      "description": "Centre de formation numérique à Draguignan, Var",
+      "foundingDate": "1990"
+    },
+    "teaches": ["HTML5 sémantique","CSS3 avancé","Bootstrap 5","JavaScript ES6+","Accessibilité WCAG 2.2","SEO","Responsive Design","CRUD JavaScript","LocalStorage API"],
+    "dateCreated": "2026-01-01",
+    "keywords": "DWWM, CCP1, développeur web, Bootstrap 5, HTML5, CSS3, JavaScript, formation"
+  }
+  </script>
+
+
+  <!-- Favicon principal -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+
+  <!-- Version haute résolution -->
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+
+  <!-- Option WebP moderne -->
+  <link rel="icon" type="image/webp" href="images/favicon.webp">
+
+  <!-- Compatibilité Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180x180.png">
+
+  <title>Guide CHRONO PRESTIGE — Construction de A à Z | DWWM Niveau 5 CCP1 2026 | MODE 83</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    
+  </style>
+</head>
+
+<body>
+  <!-- ========================================
+       LIEN SKIP NAVIGATION — Accessibilité
+  ======================================== -->
+  <a href="#contenu-principal" class="skip-nav">Aller au contenu principal</a>
+
+  <!-- ========================================
+       HEADER — role="banner"
+  ======================================== -->
+  <header id="header-principal" role="banner">
+    <div class="nav-interne">
+      <div class="logo-guide" aria-label="MODE 83 — Guide DWWM">
+        <span>MODE</span> 83
+        <small class="logo-sous">Guide formation DWWM</small>
+      </div>
+
+      <nav role="navigation" aria-label="Navigation du guide">
+        <ul class="nav-liens" id="nav-principale">
+          <li><a href="#objectifs">Objectifs</a></li>
+          <li><a href="#phases">Phases</a></li>
+          <li><a href="#section-phase-0">Analyse</a></li>
+          <li><a href="#section-phase-1">HTML5</a></li>
+          <li><a href="#section-phase-2">CSS & Design</a></li>
+          <li><a href="#section-phase-3">JavaScript</a></li>
+          <li><a href="#section-phase-4">Qualité</a></li>
+          <li><a href="#section-phase-5">Jury</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="burger"
+        id="btn-burger"
+        aria-controls="menu-mobile"
+        aria-expanded="false"
+        aria-label="Ouvrir le menu de navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav id="menu-mobile" role="navigation" aria-label="Menu mobile" hidden>
+      <ul>
+        <li><a href="#objectifs">🎯 Objectifs</a></li>
+        <li><a href="#phases">🗺️ Vue d'ensemble</a></li>
+        <li><a href="#section-phase-0">📋 Phase 0 — Analyse</a></li>
+        <li><a href="#section-phase-1">🏗️ Phase 1 — HTML5</a></li>
+        <li><a href="#section-phase-2">🎨 Phase 2 — CSS & Design</a></li>
+        <li><a href="#section-phase-3">⚡ Phase 3 — JavaScript</a></li>
+        <li><a href="#section-phase-4">✅ Phase 4 — Qualité</a></li>
+        <li><a href="#section-phase-5">🏆 Phase 5 — Jury</a></li>
+        <li><a href="#conclusion">🌟 Conclusion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========================================
+       CONTENU PRINCIPAL — role="main"
+  ======================================== -->
+  <main id="contenu-principal" role="main">
+
+    <!-- ===== HERO — INTRODUCTION ===== -->
+    <section
+      id="hero-guide"
+      aria-labelledby="hero-titre"
+      role="region"
+    >
+      <div class="hero-bg-grille" aria-hidden="true"></div>
+      <div class="hero-bg-radial" aria-hidden="true"></div>
+
+      <div class="hero-contenu">
+        <div class="hero-label" aria-hidden="true">MODE 83 · Formation DWWM 2026</div>
+
+        <h1 class="hero-titre" id="hero-titre">
+          Construisez <em>CHRONO PRESTIGE</em> <br> en partant de zéro.
+        </h1>
+
+        <p class="hero-sous-titre">
+          Guide complet pour réaliser une boutique d'horlogerie de luxe <br>
+          — et valider votre CCP 1 avec brio devant le jury.
+        </p>
+
+        <div class="ligne-or"></div>
+
+        <p class="hero-intro-texte">
+          Vous avez entre les mains bien plus qu'un simple projet web : <br> c'est votre <strong style="color: var(--or)">chef-d'œuvre numérique</strong>,
+          celui que vous présenterez devant un jury pour obtenir votre titre professionnel de
+          <strong style="color: var(--ivoire)">Développeur Web et Web Mobile de Niveau 5</strong>. <br>
+          Ce guide vous accompagne pas à pas, de la toute première ligne de code jusqu'aux dernières secondes
+          avant votre présentation. <br> Chaque étape est expliquée, chaque concept est illustré, chaque ressource est référencée. <br>
+          Votre unique mission : suivre le chemin et donner le meilleur de vous-même.
+        </p>
+
+        <div class="hero-badges">
+          <span class="badge-info">🏆 CCP 1 DWWM Niveau 5</span>
+          <span class="badge-info bleu">📅 Référentiel 2026</span>
+          <span class="badge-info vert">⚡ 18 étapes · 6 phases</span>
+          <span class="badge-info">🎓 Mode 83 · Draguignan, Var</span>
+        </div>
+
+        <div class="hero-stats-grid" role="region" aria-label="Statistiques du guide">
+          <div class="stat-guide">
+            <span class="stat-nombre">18</span>
+            <span class="stat-libelle">Étapes</span>
+          </div>
+          <div class="stat-guide">
+            <span class="stat-nombre">6</span>
+            <span class="stat-libelle">Phases</span>
+          </div>
+          <!-- <div class="stat-guide">
+            <span class="stat-nombre">~80h</span>
+            <span class="stat-libelle">De travail</span>
+          </div> -->
+          <div class="stat-guide">
+            <span class="stat-nombre">~15 Jours</span>
+            <span class="stat-libelle">De travail</span>
+          </div>
+          <div class="stat-guide">
+            <span class="stat-nombre">100</span>
+            <span class="stat-libelle">% Lighthouse</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OBJECTIFS PÉDAGOGIQUES ===== -->
+    <section
+      id="objectifs"
+      class="section-guide"
+      aria-labelledby="objectifs-titre"
+      role="region"
+    >
+      <div class="conteneur">
+        <header class="en-tete-section fade-in">
+          <span class="label-section">CCP 1 — Titre Professionnel DWWM</span>
+          <h2 class="titre-section" id="objectifs-titre">Ce que vous allez maîtriser</h2>
+          <p class="sous-titre-section">
+            Les compétences officiellement évaluées par le jury selon le référentiel <br> France compétences 2026
+          </p>
+        </header>
+
+        <div class="grille-objectifs">
+          <article class="carte-objectif fade-in del-1" style="--couleur-phase: var(--saphir-v)">
+            <span class="objectif-icone" aria-hidden="true">📐</span>
+            <h3 class="objectif-titre">Maquetter une application</h3>
+            <p class="objectif-desc">Réaliser les maquettes d'une interface utilisateur web statique et adaptable en respectant les normes d'accessibilité.</p>
+          </article>
+          <article class="carte-objectif fade-in del-2" style="--couleur-phase: var(--emeraude-v)">
+            <span class="objectif-icone" aria-hidden="true">🏗️</span>
+            <h3 class="objectif-titre">Réaliser une interface web statique</h3>
+            <p class="objectif-desc">Développer des pages web statiques adaptables avec HTML5 sémantique et CSS3 selon les standards W3C et les critères d'accessibilité WCAG.</p>
+          </article>
+          <article class="carte-objectif fade-in del-3" style="--couleur-phase: var(--ambre-v)">
+            <span class="objectif-icone" aria-hidden="true">⚡</span>
+            <h3 class="objectif-titre">Développer une interface web dynamique</h3>
+            <p class="objectif-desc">Créer des interfaces utilisateur dynamiques avec JavaScript côté client : manipulation du DOM, événements, API Web, stockage local.</p>
+          </article>
+          <article class="carte-objectif fade-in del-4" style="--couleur-phase: var(--grenat-v)">
+            <span class="objectif-icone" aria-hidden="true">🛒</span>
+            <h3 class="objectif-titre">Solution e-commerce</h3>
+            <p class="objectif-desc">Réaliser une interface e-commerce : catalogue produits, panier d'achat, espace administrateur avec CRUD complet.</p>
+          </article>
+          <article class="carte-objectif fade-in del-5" style="--couleur-phase: var(--or)">
+            <span class="objectif-icone" aria-hidden="true">♿</span>
+            <h3 class="objectif-titre">Accessibilité WCAG 2.2</h3>
+            <p class="objectif-desc">Respecter les critères d'accessibilité niveau AA : navigation clavier, lecteurs d'écran, contrastes, ARIA roles et landmarks.</p>
+          </article>
+          <article class="carte-objectif fade-in del-6" style="--couleur-phase: var(--violet-v)">
+            <span class="objectif-icone" aria-hidden="true">🚀</span>
+            <h3 class="objectif-titre">Performance & SEO</h3>
+            <p class="objectif-desc">Optimiser les performances pour atteindre un score Lighthouse 100/100 : SEO, bonnes pratiques, temps de chargement.</p>
+          </article>
+        </div>
+
+        <aside class="bloc-astuce info fade-in" role="note" aria-label="Information jury">
+          <p class="astuce-titre">ℹ️ Le jury évaluera votre projet sur ces 6 axes</p>
+          <p class="astuce-texte">Chaque compétence correspond à un <strong>critère de performance</strong> officiel du CCP 1. <br> Votre présentation devra démontrer que vous maîtrisez chacun d'eux à travers votre application CHRONO PRESTIGE.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== VUE D'ENSEMBLE DES PHASES ===== -->
+    <section
+      id="phases"
+      class="section-guide"
+      aria-labelledby="phases-titre"
+      role="region"
+      style="background: var(--carbone);"
+    >
+      <div class="conteneur">
+        <header class="en-tete-section fade-in">
+          <span class="label-section">Votre feuille de route</span>
+          <h2 class="titre-section" id="phases-titre">6 phases · 18 étapes</h2>
+          <p class="sous-titre-section">De l'analyse du projet à la présentation jury — cliquez sur une phase pour y accéder</p>
+        </header>
+
+        <nav class="grille-phases" aria-label="Navigation par phases">
+          <a href="#section-phase-0" class="carte-phase ph-0 fade-in del-1">
+            <span class="phase-num">0</span>
+            <span class="phase-nom">Analyse & Conception</span>
+            <span class="phase-etapes">2 étapes · ~6h</span>
+          </a>
+          <a href="#section-phase-1" class="carte-phase ph-1 fade-in del-2">
+            <span class="phase-num">1</span>
+            <span class="phase-nom">Structure HTML5</span>
+            <span class="phase-etapes">2 étapes · ~5h</span>
+          </a>
+          <a href="#section-phase-2" class="carte-phase ph-2 fade-in del-3">
+            <span class="phase-num">2</span>
+            <span class="phase-nom">CSS & Design</span>
+            <span class="phase-etapes">3 étapes · ~15h</span>
+          </a>
+          <a href="#section-phase-3" class="carte-phase ph-3 fade-in del-4">
+            <span class="phase-num">3</span>
+            <span class="phase-nom">JavaScript</span>
+            <span class="phase-etapes">4 étapes · ~20h</span>
+          </a>
+          <a href="#section-phase-4" class="carte-phase ph-4 fade-in del-5">
+            <span class="phase-num">4</span>
+            <span class="phase-nom">Qualité & Standards</span>
+            <span class="phase-etapes">4 étapes · ~12h</span>
+          </a>
+          <a href="#section-phase-5" class="carte-phase ph-5 fade-in del-6">
+            <span class="phase-num">5</span>
+            <span class="phase-nom">Présentation Jury</span>
+            <span class="phase-etapes">3 étapes · ~8h</span>
+          </a>
+        </nav>
+
+        <div class="bloc-astuce fade-in" style="margin-top:2rem">
+          <p class="astuce-titre">⏱️ Durée totale estimée : environ 80 heures, soit environ 15 jours</p>
+          <p class="astuce-texte">Ce projet est ambitieux et c'est voulu ! <br> Chaque heure passée dessus vous rapproche d'un résultat professionnel qui impressionnera votre jury. <br> Travaillez par sessions de 3 à 4 heures maximum et prenez le temps de tester chaque fonctionnalité avant de passer à la suivante.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PHASE 0 — ANALYSE & CONCEPTION
+    ============================================================ -->
+    <section
+      id="section-phase-0"
+      class="section-guide"
+      aria-labelledby="phase0-titre"
+      role="region"
+    >
+      <div class="conteneur">
+        <div class="titre-phase fade-in" style="background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.2);">
+          <div class="phase-badge" style="background: var(--or);" aria-hidden="true">0</div>
+          <div class="titre-phase-texte">
+            <span class="titre-phase-label" style="color: var(--or);">Phase 0</span>
+            <span class="titre-phase-nom">Analyse & conception</span>
+          </div>
+          <span class="temps-badge" aria-label="Durée estimée : 6 heures">⏱ ~6h</span>
+        </div>
+
+        <!-- ÉTAPE 1 -->
+        <details class="bloc-etape etape-p0 fade-in" id="etape-1">
+          <summary class="etape-header" aria-label="Étape 1 : Analyse du cahier des charges">
+            <div class="etape-numero" aria-hidden="true">01</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 0 · Analyse</span>
+              <h3 class="etape-titre">Analyse du cahier des charges</h3>
+              <p class="etape-description">Décrypter les exigences du projet et définir les fonctionnalités à développer.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 2–3 h</span>
+                <span class="meta-pill">📄 Livrable : liste des fonctionnalités</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps" id="etape-1-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Fonctionnalités identifiées</p>
+                  <ul class="liste-guide">
+                    <li><strong>Navbar fixe</strong> avec logo, liens, panier, compte, admin</li>
+                    <li><strong>Hero principal</strong> avec titre, sous-titre, boutons CTA et statistiques</li>
+                    <li><strong>Bandeau défilant</strong> (marquee) avec slogan de marque</li>
+                    <li><strong>Barre de recherche</strong> et filtres par catégorie</li>
+                    <li><strong>Catalogue produits</strong> : grille de cartes avec badge, prix, specs</li>
+                    <li><strong>Wishlist</strong> : liste de souhaits persistante</li>
+                    <li><strong>Panier latéral</strong> (offcanvas) avec calcul dynamique</li>
+                    <li><strong>Espace membre</strong> : inscription, connexion, déconnexion</li>
+                    <li><strong>Interface Admin</strong> : CRUD produits, statistiques</li>
+                    <li><strong>Newsletter & Contact</strong> : formulaires validés</li>
+                    <li><strong>Footer</strong> multi-colonnes avec liens légaux</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Technologies & outils</p>
+                  <ul class="liste-guide">
+                    <li><strong>HTML5</strong> — structure sémantique</li>
+                    <li><strong>CSS3</strong> — variables, Flexbox, Grid, animations</li>
+                    <li><strong>Bootstrap 5.3</strong> — composants UI responsive</li>
+                    <li><strong>Bootstrap Icons 1.11</strong> — bibliothèque d'icônes</li>
+                    <li><strong>Google Fonts</strong> — Playfair Display, Cormorant, Montserrat</li>
+                    <li><strong>JavaScript ES6+</strong> — DOM, événements, LocalStorage</li>
+                    <li><strong>Web API</strong> — LocalStorage, IntersectionObserver</li>
+                    <li><strong>VS Code</strong> — éditeur de code</li>
+                    <li><strong>Git</strong> — gestion de versions</li>
+                  </ul>
+
+                  <div class="bloc-astuce info" style="margin-top:1rem">
+                    <p class="astuce-titre">💡 Référentiel officiel</p>
+                    <p class="astuce-texte">Consultez le <strong>RNCP 31114</strong> (DWWM) sur <a href="https://www.francecompetences.fr/recherche/rncp/37674/" target="_blank">France compétences</a> pour connaître exactement ce qui est évalué pour le CCP 1.</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://candidat.francetravail.fr/formations/detail/10877963/" class="lien-ressource" target="_blank" rel="noopener">France Travail — Titre Professionnel DWWM</a></li>
+                <li><a href="https://www.francecompetences.fr/recherche/rncp/37674/" class="lien-ressource" target="_blank" rel="noopener">France Compétences — RNCP 37674</a></li>
+                <li><a href="https://developer.mozilla.org/fr/" class="lien-ressource" target="_blank" rel="noopener">MDN Web Docs (référence web incontournable)</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 2 -->
+        <details class="bloc-etape etape-p0 fade-in" id="etape-2">
+          <summary class="etape-header" aria-label="Étape 2 : Maquettage et wireframing">
+            <div class="etape-numero" aria-hidden="true">02</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 0 · Conception</span>
+              <h3 class="etape-titre">Maquettage & wireframing</h3>
+              <p class="etape-description">Dessiner la structure visuelle de chaque section avant d'écrire une seule ligne de code.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 3–4 h</span>
+                <span class="meta-pill">📐 Livrable : wireframes + palette</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Étapes du maquettage</p>
+                  <ul class="liste-guide">
+                    <li>Réaliser des <strong>croquis papier</strong> de chaque section (zoning)</li>
+                    <li>Créer les wireframes basse fidélité dans <strong>Figma</strong> ou draw.io</li>
+                    <li>Choisir la palette de couleurs : fond obsidian <code>#0A0A0B</code>, or <code>#C9A84C</code>, argent <code>#9B9BA8</code></li>
+                    <li>Sélectionner les typographies : <strong>Playfair Display</strong> (titres), <strong>Cormorant Garamond</strong> (accents), <strong>Montserrat</strong> (corps)</li>
+                    <li>Définir la <strong>charte graphique</strong> : espacements, rayons, ombres</li>
+                    <li>Valider les <strong>contrastes</strong> dès le maquettage (WCAG AA = ratio ≥ 4.5:1)</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Palette CHRONO PRESTIGE</p>
+                  <ul class="liste-guide">
+                    <li><strong style="color:#C9A84C">--gold #C9A84C</strong> — couleur principale</li>
+                    <li><strong style="color:#E8C97A">--gold-light #E8C97A</strong> — variante claire</li>
+                    <li><strong style="color:#8B6914">--gold-dark #8B6914</strong> — variante foncée</li>
+                    <li><strong style="color:#9B9BA8">--silver #9B9BA8</strong> — textes secondaires</li>
+                    <li><strong style="color:#D4D4E0">--pearl #D4D4E0</strong> — texte principal</li>
+                    <li><strong style="color:#F5F0E8">--ivory #F5F0E8</strong> — titres</li>
+                    <li><strong style="color:#1A1A1E; background:#888; padding: 0 4px; border-radius:3px">--carbon #1A1A1E</strong> — cartes</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://www.figma.com" class="lien-ressource" target="_blank" rel="noopener">Figma — outil de maquettage gratuit</a></li>
+                <li><a href="https://coolors.co" class="lien-ressource" target="_blank" rel="noopener">Coolors.co — générateur de palettes</a></li>
+                <li><a href="https://fonts.google.com" class="lien-ressource" target="_blank" rel="noopener">Google Fonts — bibliothèque de polices</a></li>
+                <li><a href="https://webaim.org/resources/contrastchecker/" class="lien-ressource" target="_blank" rel="noopener">WebAIM Contrast Checker — vérifier les contrastes</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PHASE 1 — STRUCTURE HTML5
+    ============================================================ -->
+    <section
+      id="section-phase-1"
+      class="section-guide"
+      aria-labelledby="phase1-titre"
+      role="region"
+      style="background: var(--carbone);"
+    >
+      <div class="conteneur">
+        <div class="titre-phase fade-in" style="background: rgba(30,74,154,0.08); border-color: rgba(58,123,213,0.25);">
+          <div class="phase-badge" style="background: var(--saphir-v);" aria-hidden="true">1</div>
+          <div class="titre-phase-texte">
+            <span class="titre-phase-label" style="color: var(--saphir-v);">Phase 1</span>
+            <span class="titre-phase-nom">Structure HTML5 sémantique</span>
+          </div>
+          <span class="temps-badge">⏱ ~5h</span>
+        </div>
+
+        <!-- ÉTAPE 3 -->
+        <details class="bloc-etape etape-p1 fade-in" id="etape-3">
+          <summary class="etape-header" aria-label="Étape 3 : Environnement de développement">
+            <div class="etape-numero" aria-hidden="true">03</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 1 · Environnement</span>
+              <h3 class="etape-titre">Mise en place de l'environnement</h3>
+              <p class="etape-description">Configurer VS Code, les extensions et l'arborescence du projet.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 1 h</span>
+                <span class="meta-pill">📁 Livrable : structure de dossiers</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Extensions VS Code essentielles</p>
+                  <ul class="liste-guide">
+                    <li><strong>Live Server</strong> — aperçu en direct dans le navigateur</li>
+                    <li><strong>Prettier</strong> — formatage automatique du code</li>
+                    <li><strong>Auto Rename Tag</strong> — renomme les balises HTML en binôme</li>
+                    <li><strong>IntelliSense for CSS</strong> — autocomplétion des classes Bootstrap</li>
+                    <li><strong>HTML CSS Support</strong> — liaison HTML ↔ CSS</li>
+                    <li><strong>GitLens</strong> — visualisation de l'historique Git</li>
+                    <li><strong>axe Accessibility Linter</strong> — détection des erreurs d'accessibilité</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Structure complète du dossier</p>
+                  <div class="bloc-code">
+                    <div class="code-entete">
+                      <span class="code-lang">Arborescence</span>
+                    </div>
+                    <pre><code>chrono-prestige/
+├── index.html         <span class="com">← fichier principal</span>
+├── css/
+│   └── style.css      <span class="com">← si CSS séparé</span>
+├── js/
+│   └── app.js         <span class="com">← si JS séparé</span>
+├── images/
+│   └── ...            <span class="com">← visuels produits</span>
+├── assets/
+│   ├── favicon-32x32.png
+│   └── favicon-192x192.png
+│   └── favicon-180x180.png
+│   └── favicon.webp
+├── .gitignore
+└── README.md</code></pre>
+                  </div>
+
+                  <div class="bloc-astuce succes">
+                    <p class="astuce-titre">✅ Conseil de pro</p>
+                    <p class="astuce-texte">Sur ce projet, commencez par tout mettre dans <code>index.html
+                      </code> (HTML + CSS + JS) pour simplifier la construction du code. <br> Mais en production réelle, séparez toujours les fichiers !</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Initialisation Git</p>
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">Terminal</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="com"># Dans le dossier du projet :</span>
+git init
+git add .
+git commit -m "🎉 Initial commit — Structure projet"
+
+<span class="com"># Créer .gitignore :</span>
+.DS_Store
+Thumbs.db
+node_modules/
+*.log</code></pre>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://code.visualstudio.com/" class="lien-ressource" target="_blank" rel="noopener">VS Code — téléchargement officiel</a></li>
+                <li><a href="https://git-scm.com/" class="lien-ressource" target="_blank" rel="noopener">Git — documentation officielle</a></li>
+                <li><a href="https://github.com/" class="lien-ressource" target="_blank" rel="noopener">GitHub — hébergement de vos dépôts</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 4 -->
+        <details class="bloc-etape etape-p1 fade-in" id="etape-4">
+          <summary class="etape-header" aria-label="Étape 4 : Structure HTML5 sémantique">
+            <div class="etape-numero" aria-hidden="true">04</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 1 · HTML5</span>
+              <h3 class="etape-titre">Structure HTML5 sémantique & ARIA</h3>
+              <p class="etape-description">Construire le squelette de la page avec des balises sémantiques et des rôles ARIA.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 3–4 h</span>
+                <span class="meta-pill">🏗️ Livrable : index.html structuré</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <p class="sous-section-titre">Structure de base indispensable</p>
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">HTML5</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="att-val">"fr"</span> <span class="attr">data-bs-theme</span>=<span class="att-val">"dark"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="att-val">"UTF-8"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="att-val">"viewport"</span> <span class="attr">content</span>=<span class="att-val">"width=device-width, initial-scale=1.0"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="att-val">"description"</span> <span class="attr">content</span>=<span class="att-val">"CHRONO PRESTIGE — Maison de haute horlogerie..."</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;title&gt;</span>CHRONO PRESTIGE | Haute Horlogerie de Luxe<span class="tag">&lt;/title&gt;</span>
+  <span class="com">&lt;!-- Bootstrap CSS --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="att-val">"stylesheet"</span> <span class="attr">href</span>=<span class="att-val">"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"</span> <span class="tag">/&gt;</span>
+  <span class="com">&lt;!-- Google Fonts : preconnect pour la performance --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="att-val">"preconnect"</span> <span class="attr">href</span>=<span class="att-val">"https://fonts.googleapis.com"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="att-val">"preconnect"</span> <span class="attr">href</span>=<span class="att-val">"https://fonts.gstatic.com"</span> <span class="attr">crossorigin</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="com">&lt;!-- Skip Nav — accessibilité clavier --&gt;</span>
+  <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="att-val">"#main"</span> <span class="attr">class</span>=<span class="att-val">"skip-nav"</span><span class="tag">&gt;</span>Aller au contenu<span class="tag">&lt;/a&gt;</span>
+
+  <span class="com">&lt;!-- En-tête principal --&gt;</span>
+  <span class="tag">&lt;header</span> <span class="attr">id</span>=<span class="att-val">"main-header"</span> <span class="attr">role</span>=<span class="att-val">"banner"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;nav</span> <span class="attr">role</span>=<span class="att-val">"navigation"</span> <span class="attr">aria-label</span>=<span class="att-val">"Navigation principale"</span><span class="tag">&gt;</span>
+      <span class="com">&lt;!-- Navbar Bootstrap --&gt;</span>
+    <span class="tag">&lt;/nav&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="com">&lt;!-- Contenu principal --&gt;</span>
+  <span class="tag">&lt;main</span> <span class="attr">id</span>=<span class="att-val">"main"</span> <span class="attr">role</span>=<span class="att-val">"main"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="att-val">"hero"</span> <span class="attr">aria-labelledby</span>=<span class="att-val">"hero-titre"</span> <span class="attr">role</span>=<span class="att-val">"region"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h1</span> <span class="attr">id</span>=<span class="att-val">"hero-titre"</span><span class="tag">&gt;</span>CHRONO PRESTIGE<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;/section&gt;</span>
+
+    <span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="att-val">"catalogue"</span> <span class="attr">aria-labelledby</span>=<span class="att-val">"catalogue-titre"</span> <span class="attr">role</span>=<span class="att-val">"region"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h2</span> <span class="attr">id</span>=<span class="att-val">"catalogue-titre"</span><span class="tag">&gt;</span>Notre Catalogue<span class="tag">&lt;/h2&gt;</span>
+    <span class="tag">&lt;/section&gt;</span>
+
+  <span class="tag">&lt;/main&gt;</span>
+
+  <span class="com">&lt;!-- Pied de page --&gt;</span>
+  <span class="tag">&lt;footer</span> <span class="attr">role</span>=<span class="att-val">"contentinfo"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/footer&gt;</span>
+
+  <span class="com">&lt;!-- Bootstrap JS (defer pour la performance) --&gt;</span>
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="att-val">"https://cdnjs.cloudflare.com/.../bootstrap.bundle.min.js"</span> <span class="attr">defer</span><span class="tag">&gt;&lt;/script&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+              </div>
+
+              <p class="sous-section-titre">Rôles ARIA obligatoires dans CHRONO PRESTIGE</p>
+              <ul class="liste-guide">
+                <li><code>role="banner"</code> sur le <code>&lt;header&gt;</code> — landmark de l'en-tête global</li>
+                <li><code>role="navigation"</code> sur les <code>&lt;nav&gt;</code> avec <code>aria-label</code> distinct</li>
+                <li><code>role="main"</code> sur le <code>&lt;main&gt;</code> — contenu principal unique</li>
+                <li><code>role="region"</code> + <code>aria-labelledby</code> sur chaque <code>&lt;section&gt;</code></li>
+                <li><code>role="complementary"</code> sur les <code>&lt;aside&gt;</code></li>
+                <li><code>role="contentinfo"</code> sur le <code>&lt;footer&gt;</code></li>
+                <li><code>role="dialog"</code> + <code>aria-modal="true"</code> sur les modals Bootstrap</li>
+                <li><code>role="alert"</code> sur les messages d'erreur dynamiques</li>
+                <li><code>aria-live="polite"</code> sur la zone de notification du panier</li>
+              </ul>
+
+              <div class="bloc-astuce danger">
+                <p class="astuce-titre">⚠️ Erreur fréquente</p>
+                <p class="astuce-texte">Ne jamais utiliser des balises <code>&lt;div&gt;</code> ou <code>&lt;span&gt;</code> là où des balises sémantiques existent. <br> Le jury vérifiera la sémantique HTML avec l'outil W3C Validator.</p>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element" class="lien-ressource" target="_blank" rel="noopener">MDN — Référence des éléments HTML</a></li>
+                <li><a href="https://validator.w3.org/" class="lien-ressource" target="_blank" rel="noopener">W3C Validator — Valider votre HTML</a></li>
+                <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/" class="lien-ressource" target="_blank" rel="noopener">W3C ARIA Authoring Practices — Patterns</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PHASE 2 — CSS & DESIGN
+    ============================================================ -->
+    <section
+      id="section-phase-2"
+      class="section-guide"
+      aria-labelledby="phase2-titre"
+      role="region"
+    >
+      <div class="conteneur">
+        <div class="titre-phase fade-in" style="background: rgba(13,92,58,0.08); border-color: rgba(42,184,122,0.25);">
+          <div class="phase-badge" style="background: var(--emeraude-v);" aria-hidden="true">2</div>
+          <div class="titre-phase-texte">
+            <span class="titre-phase-label" style="color: var(--emeraude-v);">Phase 2</span>
+            <span class="titre-phase-nom">CSS3 & Design Luxe</span>
+          </div>
+          <span class="temps-badge">⏱ ~15h</span>
+        </div>
+
+        <!-- ÉTAPE 5 -->
+        <details class="bloc-etape etape-p2 fade-in" id="etape-5">
+          <summary class="etape-header" aria-label="Étape 5 : Variables CSS et thème luxe">
+            <div class="etape-numero" aria-hidden="true">05</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 2 · Variables CSS</span>
+              <h3 class="etape-titre">Variables CSS & thème sombre luxe</h3>
+              <p class="etape-description">Définir les fondations visuelles : palette, typographies, espacements, ombres.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 2–3 h</span>
+                <span class="meta-pill">🎨 Livrable : :root complet</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">CSS</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="sel">:root</span> {
+  <span class="com">/* ===== PALETTE LUXE ===== */</span>
+  <span class="prop">--gold</span>:        <span class="val">#C9A84C</span>;  <span class="com">/* or principal */</span>
+  <span class="prop">--gold-light</span>:  <span class="val">#E8C97A</span>;  <span class="com">/* or clair */</span>
+  <span class="prop">--gold-dark</span>:   <span class="val">#8B6914</span>;  <span class="com">/* or sombre */</span>
+  <span class="prop">--obsidian</span>:    <span class="val">#0A0A0B</span>;  <span class="com">/* fond très sombre */</span>
+  <span class="prop">--charcoal</span>:    <span class="val">#111113</span>;  <span class="com">/* fond secondaire */</span>
+  <span class="prop">--carbon</span>:      <span class="val">#1A1A1E</span>;  <span class="com">/* cartes */</span>
+  <span class="prop">--graphite</span>:    <span class="val">#222228</span>;  <span class="com">/* éléments UI */</span>
+  <span class="prop">--smoke</span>:       <span class="val">#2E2E36</span>;  <span class="com">/* survol */</span>
+  <span class="prop">--silver</span>:      <span class="val">#9B9BA8</span>;  <span class="com">/* texte secondaire */</span>
+  <span class="prop">--pearl</span>:       <span class="val">#D4D4E0</span>;  <span class="com">/* texte principal */</span>
+  <span class="prop">--ivory</span>:       <span class="val">#F5F0E8</span>;  <span class="com">/* titres */</span>
+  <span class="prop">--crimson</span>:     <span class="val">#8B1A2E</span>;  <span class="com">/* badge sold */</span>
+  <span class="prop">--sapphire</span>:    <span class="val">#1A3A6B</span>;  <span class="com">/* badge exclusive */</span>
+  <span class="prop">--emerald</span>:     <span class="val">#0E4A32</span>;  <span class="com">/* badge new */</span>
+
+  <span class="com">/* ===== TYPOGRAPHIES ===== */</span>
+  <span class="prop">--font-serif</span>:  <span class="val">'Playfair Display', Georgia, serif</span>;
+  <span class="prop">--font-alt</span>:    <span class="val">'Cormorant Garamond', serif</span>;
+  <span class="prop">--font-sans</span>:   <span class="val">'Montserrat', sans-serif</span>;
+
+  <span class="com">/* ===== UI ===== */</span>
+  <span class="prop">--transition</span>:  <span class="val">cubic-bezier(0.4, 0, 0.2, 1)</span>;
+  <span class="prop">--radius</span>:      <span class="val">4px</span>;
+  <span class="prop">--radius-lg</span>:   <span class="val">12px</span>;
+  <span class="prop">--shadow-gold</span>: <span class="val">0 0 40px rgba(201, 168, 76, 0.12)</span>;
+  <span class="prop">--shadow-card</span>: <span class="val">0 8px 48px rgba(0,0,0,0.6)</span>;
+}</code></pre>
+              </div>
+
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Boutons dorés</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">CSS</span></div>
+                    <pre><code><span class="sel">.btn-gold</span> {
+  background: <span class="fn">linear-gradient</span>(
+    <span class="val">135deg</span>,
+    <span class="kw">var</span>(--gold-dark) <span class="val">0%</span>,
+    <span class="kw">var</span>(--gold) <span class="val">50%</span>,
+    <span class="kw">var</span>(--gold-light) <span class="val">100%</span>
+  );
+  border: <span class="val">none</span>;
+  color: <span class="kw">var</span>(--obsidian);
+  font-weight: <span class="val">600</span>;
+  letter-spacing: <span class="val">0.2em</span>;
+  text-transform: <span class="val">uppercase</span>;
+  transition: <span class="val">all 0.35s</span> <span class="kw">var</span>(--transition);
+}
+<span class="sel">.btn-gold:hover</span> {
+  transform: <span class="fn">translateY</span>(<span class="val">-2px</span>);
+  box-shadow: <span class="val">0 8px 30px rgba(201,168,76,0.4)</span>;
+}</code></pre>
+                  </div>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Scrollbar Chrome</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">CSS</span></div>
+                    <pre><code><span class="com">/* Uniquement Chrome/Edge (WebKit) */</span>
+<span class="sel">::-webkit-scrollbar</span> {
+  width: <span class="val">6px</span>;
+}
+<span class="sel">::-webkit-scrollbar-track</span> {
+  background: <span class="kw">var</span>(--charcoal);
+}
+<span class="sel">::-webkit-scrollbar-thumb</span> {
+  background: <span class="kw">var</span>(--gold-dark);
+  border-radius: <span class="val">3px</span>;
+}
+<span class="sel">::-webkit-scrollbar-thumb:hover</span> {
+  background: <span class="kw">var</span>(--gold);
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Using_CSS_custom_properties" class="lien-ressource" target="_blank" rel="noopener">MDN — Variables CSS (Custom Properties)</a></li>
+                <li><a href="https://css-tricks.com/a-complete-guide-to-custom-properties/" class="lien-ressource" target="_blank" rel="noopener">CSS-Tricks — Guide complet des variables CSS</a></li>
+                <li><a href="https://caniuse.com/?search=css+custom+properties" class="lien-ressource" target="_blank" rel="noopener">Can I Use — Compatibilité navigateurs</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 6 -->
+        <details class="bloc-etape etape-p2 fade-in" id="etape-6">
+          <summary class="etape-header" aria-label="Étape 6 : Bootstrap 5 et responsive">
+            <div class="etape-numero" aria-hidden="true">06</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 2 · Bootstrap</span>
+              <h3 class="etape-titre">Intégration Bootstrap 5 & responsive design</h3>
+              <p class="etape-description">Utiliser le système de grille Bootstrap et les composants UI pour un rendu responsive parfait.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 6–8 h</span>
+                <span class="meta-pill">📱 Livrable : toutes sections responsive</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Liens CDN Bootstrap (head)</p>
+                  <div class="bloc-code">
+                    <div class="code-entete">
+                      <span class="code-lang">HTML</span>
+                      <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                    </div>
+                    <pre><code><span class="com">&lt;!-- CSS Bootstrap --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="att-val">"stylesheet"</span>
+  <span class="attr">href</span>=<span class="att-val">"https://cdnjs.cloudflare.com/ajax/
+libs/bootstrap/5.3.0/css/
+bootstrap.min.css"</span> <span class="tag">/&gt;</span>
+
+<span class="com">&lt;!-- Bootstrap Icons --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="att-val">"stylesheet"</span>
+  <span class="attr">href</span>=<span class="att-val">"https://cdnjs.cloudflare.com/ajax/
+libs/bootstrap-icons/1.11.3/font/
+bootstrap-icons.min.css"</span> <span class="tag">/&gt;</span>
+
+<span class="com">&lt;!-- JS Bootstrap (fin body) --&gt;</span>
+<span class="tag">&lt;script</span>
+  <span class="attr">src</span>=<span class="att-val">"https://cdnjs.cloudflare.com/ajax/
+libs/bootstrap/5.3.0/js/
+bootstrap.bundle.min.js"</span>
+  <span class="attr">defer</span><span class="tag">&gt;&lt;/script&gt;</span></code></pre>
+                  </div>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Composants utilisés dans le projet</p>
+                  <ul class="liste-guide">
+                    <li><strong>Navbar</strong> — navigation fixe responsive</li>
+                    <li><strong>Offcanvas</strong> — panier latéral glissant</li>
+                    <li><strong>Modal</strong> — détail produit, login, admin</li>
+                    <li><strong>Toast</strong> — notifications (ajout panier, etc.)</li>
+                    <li><strong>Badge</strong> — étiquettes produits (Nouveau, Exclu...)</li>
+                    <li><strong>Grid (container/row/col)</strong> — toutes les mises en page</li>
+                    <li><strong>Carousel</strong> — galerie de photos produit</li>
+                    <li><strong>Collapse</strong> — sections accordéon admin</li>
+                  </ul>
+
+                  <div class="bloc-astuce info">
+                    <p class="astuce-titre">💡 Breakpoints Bootstrap 5</p>
+                    <p class="astuce-texte"><strong>xs</strong> &lt;576px · <strong>sm</strong> ≥576 · <strong>md</strong> ≥768 · <strong>lg</strong> ≥992 · <strong>xl</strong> ≥1200 · <strong>xxl</strong> ≥1400</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Exemple : grille catalogue produits</p>
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">HTML + Bootstrap</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="att-val">"catalogue"</span> <span class="attr">role</span>=<span class="att-val">"region"</span> <span class="attr">aria-labelledby</span>=<span class="att-val">"cat-titre"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="att-val">"container"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h2</span> <span class="attr">id</span>=<span class="att-val">"cat-titre"</span><span class="tag">&gt;</span>Notre Collection<span class="tag">&lt;/h2&gt;</span>
+
+    <span class="com">&lt;!-- Grille responsive : 1 col mobile, 2 tablette, 3-4 desktop --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="att-val">"row g-4"</span> <span class="attr">id</span>=<span class="att-val">"products-grid"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="att-val">"col-12 col-sm-6 col-lg-4 col-xl-3"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;article</span> <span class="attr">class</span>=<span class="att-val">"product-card"</span><span class="tag">&gt;</span>
+          <span class="com">&lt;!-- contenu carte produit --&gt;</span>
+        <span class="tag">&lt;/article&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/section&gt;</span></code></pre>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://getbootstrap.com/docs/5.3/" class="lien-ressource" target="_blank" rel="noopener">Bootstrap 5.3 — Documentation officielle</a></li>
+                <li><a href="https://getbootstrap.com/docs/5.3/layout/grid/" class="lien-ressource" target="_blank" rel="noopener">Bootstrap — Système de grille</a></li>
+                <li><a href="https://getbootstrap.com/docs/5.3/components/offcanvas/" class="lien-ressource" target="_blank" rel="noopener">Bootstrap — Composant Offcanvas</a></li>
+                <li><a href="https://icons.getbootstrap.com/" class="lien-ressource" target="_blank" rel="noopener">Bootstrap Icons — Recherche d'icônes</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 7 -->
+        <details class="bloc-etape etape-p2 fade-in" id="etape-7">
+          <summary class="etape-header" aria-label="Étape 7 : Composants visuels CSS avancé">
+            <div class="etape-numero" aria-hidden="true">07</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 2 · Animations CSS</span>
+              <h3 class="etape-titre">Composants visuels & animations CSS</h3>
+              <p class="etape-description">Hero, cartes produits, marquee, navbar scroll, effets hover — tout l'univers visuel de CHRONO PRESTIGE.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 5–6 h</span>
+                <span class="meta-pill">✨ Livrable : page visuellement complète</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Animation flottante (montre Hero)</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">CSS</span></div>
+                    <pre><code><span class="sel">@keyframes float</span> {
+  <span class="val">0%, 100%</span> {
+    transform: <span class="fn">translateY</span>(<span class="val">0</span>) <span class="fn">rotate</span>(<span class="val">-5deg</span>);
+  }
+  <span class="val">50%</span> {
+    transform: <span class="fn">translateY</span>(<span class="val">-20px</span>) <span class="fn">rotate</span>(<span class="val">-3deg</span>);
+  }
+}
+<span class="sel">.hero-watch-img</span> {
+  animation: float <span class="val">6s ease-in-out infinite</span>;
+  filter: <span class="fn">drop-shadow</span>(
+    <span class="val">0 20px 60px rgba(201,168,76,0.2)</span>
+  );
+}</code></pre>
+                  </div>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Marquee défilant</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">CSS</span></div>
+                    <pre><code><span class="sel">@keyframes marquee</span> {
+  <span class="val">from</span> { transform: <span class="fn">translateX</span>(<span class="val">0</span>); }
+  <span class="val">to</span>   { transform: <span class="fn">translateX</span>(<span class="val">-50%</span>); }
+}
+<span class="sel">.marquee-track</span> {
+  display: <span class="val">flex</span>;
+  white-space: <span class="val">nowrap</span>;
+  animation: marquee <span class="val">30s linear infinite</span>;
+}
+<span class="com">/* HTML : dupliquer les items ×2
+   pour un défilement continu */</span></code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Animations d'entrée au scroll (IntersectionObserver)</p>
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">CSS + JS</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="com">/* CSS */</span>
+<span class="sel">.fade-in</span> {
+  opacity: <span class="val">0</span>;
+  transform: <span class="fn">translateY</span>(<span class="val">30px</span>);
+  transition: <span class="val">all 0.6s</span> <span class="kw">var</span>(--transition);
+}
+<span class="sel">.fade-in.visible</span> {
+  opacity: <span class="val">1</span>;
+  transform: <span class="fn">translateY</span>(<span class="val">0</span>);
+}
+
+<span class="com">/* JavaScript — IntersectionObserver */</span>
+<span class="kw">const</span> observer = <span class="kw">new</span> <span class="fn">IntersectionObserver</span>((entries) => {
+  entries.<span class="fn">forEach</span>(entry => {
+    <span class="kw">if</span> (entry.isIntersecting) {
+      entry.target.classList.<span class="fn">add</span>(<span class="str">'visible'</span>);
+    }
+  });
+}, { threshold: <span class="val">0.15</span> });
+
+document.<span class="fn">querySelectorAll</span>(<span class="str">'.fade-in'</span>)
+  .<span class="fn">forEach</span>(el => observer.<span class="fn">observe</span>(el));</code></pre>
+              </div>
+
+              <div class="bloc-astuce">
+                <p class="astuce-titre">🎨 Effet backdrop-filter (navbar)</p>
+                <p class="astuce-texte">Le flou de la navbar (<code>backdrop-filter: blur(20px)</code>) nécessite que la navbar ait un fond semi-transparent : <code>background: rgba(10, 10, 11, 0.95)</code>. <br> Sans cela, le flou n'a aucun effet visible.</p>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_animations" class="lien-ressource" target="_blank" rel="noopener">MDN — Animations CSS</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/API/Intersection_Observer_API" class="lien-ressource" target="_blank" rel="noopener">MDN — IntersectionObserver API</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/backdrop-filter" class="lien-ressource" target="_blank" rel="noopener">MDN — backdrop-filter</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PHASE 3 — JAVASCRIPT
+    ============================================================ -->
+    <section
+      id="section-phase-3"
+      class="section-guide"
+      aria-labelledby="phase3-titre"
+      role="region"
+      style="background: var(--carbone);"
+    >
+      <div class="conteneur">
+        <div class="titre-phase fade-in" style="background: rgba(201,122,26,0.08); border-color: rgba(245,166,35,0.25);">
+          <div class="phase-badge" style="background: var(--ambre-v);" aria-hidden="true">3</div>
+          <div class="titre-phase-texte">
+            <span class="titre-phase-label" style="color: var(--ambre-v);">Phase 3</span>
+            <span class="titre-phase-nom">JavaScript & interactivité</span>
+          </div>
+          <span class="temps-badge">⏱ ~20h</span>
+        </div>
+
+        <!-- ÉTAPE 8 -->
+        <details class="bloc-etape etape-p3 fade-in" id="etape-8">
+          <summary class="etape-header" aria-label="Étape 8 : Catalogue dynamique">
+            <div class="etape-numero" aria-hidden="true">08</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 3 · JS données</span>
+              <h3 class="etape-titre">Catalogue produits dynamique</h3>
+              <p class="etape-description">Stocker les produits en JavaScript, les afficher dynamiquement et implémenter les filtres et la recherche.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 5–6 h</span>
+                <span class="meta-pill">🛍️ Livrable : catalogue filtrable</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <p class="sous-section-titre">Structure de données produits</p>
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">JavaScript</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="com">// Tableau de produits (data source)</span>
+<span class="kw">const</span> PRODUCTS = [
+  {
+    id: <span class="val">1</span>,
+    brand: <span class="str">'Chronos Geneva'</span>,
+    name: <span class="str">'Submariner Noir'</span>,
+    ref: <span class="str">'CG-SUB-001'</span>,
+    price: <span class="val">12500</span>,
+    category: <span class="str">'diver'</span>,
+    badge: <span class="str">'bestseller'</span>,
+    image: <span class="str">'images/montre-01.jpg'</span>,
+    diameter: <span class="str">'41mm'</span>,
+    movement: <span class="str">'Automatique'</span>,
+    power: <span class="str">'72h'</span>,
+    waterproof: <span class="str">'300m'</span>,
+    material: <span class="str">'Acier 904L'</span>,
+    stock: <span class="val">3</span>,
+    featured: <span class="kw">true</span>,
+    description: <span class="str">'Chef-d\'œuvre de la plongée...'</span>
+  },
+  <span class="com">// ... autres produits</span>
+];
+
+<span class="com">// Affichage dynamique</span>
+<span class="kw">function</span> <span class="fn">renderProducts</span>(products) {
+  <span class="kw">const</span> grid = document.<span class="fn">getElementById</span>(<span class="str">'products-grid'</span>);
+  grid.innerHTML = products.<span class="fn">map</span>(p => <span class="str">`
+    &lt;div class="col-12 col-sm-6 col-lg-4 col-xl-3"&gt;
+      &lt;article class="product-card"
+        data-id="${p.id}"
+        aria-label="${p.brand} ${p.name} — ${p.price.toLocaleString('fr-FR')} €"&gt;
+        ...
+      &lt;/article&gt;
+    &lt;/div&gt;
+  `</span>).<span class="fn">join</span>(<span class="str">''</span>);
+}</code></pre>
+              </div>
+
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Filtres et recherche</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">JavaScript</span></div>
+                    <pre><code><span class="kw">let</span> filtreActif = <span class="str">'all'</span>;
+<span class="kw">let</span> recherche = <span class="str">''</span>;
+
+<span class="kw">function</span> <span class="fn">filtrerProduits</span>() {
+  <span class="kw">let</span> result = [...PRODUCTS];
+
+  <span class="com">// Filtre par catégorie</span>
+  <span class="kw">if</span> (filtreActif !== <span class="str">'all'</span>) {
+    result = result.<span class="fn">filter</span>(p =>
+      p.category === filtreActif
+    );
+  }
+
+  <span class="com">// Filtre par recherche</span>
+  <span class="kw">if</span> (recherche) {
+    <span class="kw">const</span> q = recherche.<span class="fn">toLowerCase</span>();
+    result = result.<span class="fn">filter</span>(p =>
+      p.name.<span class="fn">toLowerCase</span>().<span class="fn">includes</span>(q) ||
+      p.brand.<span class="fn">toLowerCase</span>().<span class="fn">includes</span>(q)
+    );
+  }
+
+  <span class="fn">renderProducts</span>(result);
+}</code></pre>
+                  </div>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Tri des produits</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">JavaScript</span></div>
+                    <pre><code><span class="kw">function</span> <span class="fn">trierProduits</span>(critere, products) {
+  <span class="kw">return</span> [...products].<span class="fn">sort</span>((a, b) => {
+    <span class="kw">switch</span>(critere) {
+      <span class="kw">case</span> <span class="str">'price-asc'</span>:
+        <span class="kw">return</span> a.price - b.price;
+      <span class="kw">case</span> <span class="str">'price-desc'</span>:
+        <span class="kw">return</span> b.price - a.price;
+      <span class="kw">case</span> <span class="str">'name'</span>:
+        <span class="kw">return</span> a.name.<span class="fn">localeCompare</span>(b.name);
+      <span class="kw">default</span>:
+        <span class="kw">return</span> <span class="val">0</span>;
+    }
+  });
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter" class="lien-ressource" target="_blank" rel="noopener">MDN — Array.filter()</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/map" class="lien-ressource" target="_blank" rel="noopener">MDN — Array.map()</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Template_literals" class="lien-ressource" target="_blank" rel="noopener">MDN — Template Literals (littéraux de gabarit)</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 9 -->
+        <details class="bloc-etape etape-p3 fade-in" id="etape-9">
+          <summary class="etape-header" aria-label="Étape 9 : Système de panier">
+            <div class="etape-numero" aria-hidden="true">09</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 3 · Panier</span>
+              <h3 class="etape-titre">Système de panier avec LocalStorage</h3>
+              <p class="etape-description">Gérer le panier d'achat : ajout, suppression, quantités, total, persistance LocalStorage.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 5–6 h</span>
+                <span class="meta-pill">🛒 Livrable : panier fonctionnel</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">JavaScript — Gestion du panier</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="com">// Charger le panier depuis LocalStorage</span>
+<span class="kw">let</span> cart = <span class="fn">JSON.parse</span>(
+  localStorage.<span class="fn">getItem</span>(<span class="str">'chrono-cart'</span>)
+) || [];
+
+<span class="com">// Sauvegarder le panier</span>
+<span class="kw">function</span> <span class="fn">sauvegarderPanier</span>() {
+  localStorage.<span class="fn">setItem</span>(
+    <span class="str">'chrono-cart'</span>,
+    <span class="fn">JSON.stringify</span>(cart)
+  );
+  <span class="fn">mettreAJourCompteur</span>();
+}
+
+<span class="com">// Ajouter un produit</span>
+<span class="kw">function</span> <span class="fn">ajouterAuPanier</span>(productId) {
+  <span class="kw">const</span> produit = PRODUCTS.<span class="fn">find</span>(p => p.id === productId);
+  <span class="kw">const</span> existant = cart.<span class="fn">find</span>(item => item.id === productId);
+
+  <span class="kw">if</span> (existant) {
+    existant.quantity++;
+  } <span class="kw">else</span> {
+    cart.<span class="fn">push</span>({ ...produit, quantity: <span class="val">1</span> });
+  }
+
+  <span class="fn">sauvegarderPanier</span>();
+  <span class="fn">afficherToast</span>(<span class="str">`${produit.name} ajouté au panier`</span>);
+}
+
+<span class="com">// Calculer le total</span>
+<span class="kw">function</span> <span class="fn">calculerTotal</span>() {
+  <span class="kw">return</span> cart.<span class="fn">reduce</span>((sum, item) =>
+    sum + item.price * item.quantity, <span class="val">0</span>
+  );
+}
+
+<span class="com">// Mettre à jour le compteur dans la navbar</span>
+<span class="kw">function</span> <span class="fn">mettreAJourCompteur</span>() {
+  <span class="kw">const</span> total = cart.<span class="fn">reduce</span>((n, i) => n + i.quantity, <span class="val">0</span>);
+  document.<span class="fn">getElementById</span>(<span class="str">'cart-count'</span>).textContent = total;
+}</code></pre>
+              </div>
+
+              <div class="bloc-astuce info">
+                <p class="astuce-titre">📦 LocalStorage — ce qu'il faut savoir</p>
+                <p class="astuce-texte">LocalStorage ne stocke que des <strong>chaînes de caractères</strong>. <br> Pour stocker un tableau ou objet, utilisez <code>JSON.stringify()</code> avant l'enregistrement et <code>JSON.parse()</code> à la lecture. <br> La capacité est d'environ 5 Mo par domaine.</p>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/API/Window/localStorage" class="lien-ressource" target="_blank" rel="noopener">MDN — Web Storage API (localStorage)</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce" class="lien-ressource" target="_blank" rel="noopener">MDN — Array.reduce()</a></li>
+                <li><a href="https://getbootstrap.com/docs/5.3/components/offcanvas/" class="lien-ressource" target="_blank" rel="noopener">Bootstrap — Offcanvas (panier latéral)</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 10 -->
+        <details class="bloc-etape etape-p3 fade-in" id="etape-10">
+          <summary class="etape-header" aria-label="Étape 10 : Espace membre">
+            <div class="etape-numero" aria-hidden="true">10</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 3 · Auth</span>
+              <h3 class="etape-titre">Espace membre — Inscription & Connexion</h3>
+              <p class="etape-description">Simuler un système d'authentification avec LocalStorage (inscription, connexion, session).</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 3–4 h</span>
+                <span class="meta-pill">👤 Livrable : compte membre fonctionnel</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">JavaScript — Auth simulée</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="com">// Inscription</span>
+<span class="kw">function</span> <span class="fn">inscrireUtilisateur</span>(nom, email, motdepasse) {
+  <span class="kw">const</span> users = <span class="fn">JSON.parse</span>(
+    localStorage.<span class="fn">getItem</span>(<span class="str">'chrono-users'</span>)
+  ) || [];
+
+  <span class="com">// Vérifier si l'email existe déjà</span>
+  <span class="kw">if</span> (users.<span class="fn">find</span>(u => u.email === email)) {
+    <span class="kw">return</span> { success: <span class="kw">false</span>, msg: <span class="str">'Email déjà utilisé'</span> };
+  }
+
+  users.<span class="fn">push</span>({ nom, email, motdepasse, dateCreation: <span class="kw">new</span> <span class="fn">Date</span>() });
+  localStorage.<span class="fn">setItem</span>(<span class="str">'chrono-users'</span>, <span class="fn">JSON.stringify</span>(users));
+  <span class="kw">return</span> { success: <span class="kw">true</span> };
+}
+
+<span class="com">// Connexion</span>
+<span class="kw">function</span> <span class="fn">connecterUtilisateur</span>(email, motdepasse) {
+  <span class="kw">const</span> users = <span class="fn">JSON.parse</span>(
+    localStorage.<span class="fn">getItem</span>(<span class="str">'chrono-users'</span>)
+  ) || [];
+
+  <span class="kw">const</span> user = users.<span class="fn">find</span>(u =>
+    u.email === email && u.motdepasse === motdepasse
+  );
+
+  <span class="kw">if</span> (user) {
+    sessionStorage.<span class="fn">setItem</span>(<span class="str">'chrono-session'</span>, <span class="fn">JSON.stringify</span>(user));
+    <span class="fn">mettreAJourNavbar</span>(user);
+    <span class="kw">return</span> { success: <span class="kw">true</span>, user };
+  }
+  <span class="kw">return</span> { success: <span class="kw">false</span>, msg: <span class="str">'Identifiants incorrects'</span> };
+}</code></pre>
+              </div>
+
+              <div class="bloc-astuce danger">
+                <p class="astuce-titre">⚠️ Important pour le jury</p>
+                <p class="astuce-texte">Ce système d'auth est <strong>simulé côté client</strong> à des fins pédagogiques uniquement. <br> En production réelle, les mots de passe ne sont <strong>jamais</strong> stockés en clair dans localStorage — ils sont hashés côté serveur (bcrypt, Argon2). <br> Expliquez-le au jury !</p>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/API/Window/sessionStorage" class="lien-ressource" target="_blank" rel="noopener">MDN — sessionStorage (session de navigation)</a></li>
+                <li><a href="https://getbootstrap.com/docs/5.3/components/modal/" class="lien-ressource" target="_blank" rel="noopener">Bootstrap — Composant Modal (pour le login)</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 11 -->
+        <details class="bloc-etape etape-p3 fade-in" id="etape-11">
+          <summary class="etape-header" aria-label="Étape 11 : Interface d'administration">
+            <div class="etape-numero" aria-hidden="true">11</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 3 · Admin CRUD</span>
+              <h3 class="etape-titre">Interface d'administration (CRUD produits)</h3>
+              <p class="etape-description">Créer, lire, modifier et supprimer des produits depuis un panneau admin sécurisé.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 6–8 h</span>
+                <span class="meta-pill">⚙️ Livrable : admin CRUD complet</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Fonctionnalités admin</p>
+                  <ul class="liste-guide">
+                    <li><strong>Connexion admin</strong> protégée par mot de passe (ex: <code>admin2026</code>)</li>
+                    <li><strong>Dashboard</strong> : nombre de produits, de commandes, chiffre d'affaires</li>
+                    <li><strong>Liste produits</strong> : tableau avec recherche, tri, pagination</li>
+                    <li><strong>Créer produit</strong> : modal avec formulaire complet et validation</li>
+                    <li><strong>Modifier produit</strong> : même modal pré-rempli avec les données</li>
+                    <li><strong>Supprimer produit</strong> : overlay de confirmation</li>
+                    <li><strong>Upload image</strong> : preview avant soumission</li>
+                    <li><strong>Persistance</strong> : tous les changements sauvegardés en LocalStorage</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Fonctions CRUD de base</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">JavaScript</span></div>
+                    <pre><code><span class="com">// CREATE — Ajouter</span>
+<span class="kw">function</span> <span class="fn">ajouterProduit</span>(data) {
+  <span class="kw">const</span> newId = <span class="fn">Date.now</span>();
+  PRODUCTS.<span class="fn">push</span>({ id: newId, ...data });
+  <span class="fn">sauvegarderProduits</span>();
+  <span class="fn">renderProducts</span>(PRODUCTS);
+}
+
+<span class="com">// UPDATE — Modifier</span>
+<span class="kw">function</span> <span class="fn">modifierProduit</span>(id, data) {
+  <span class="kw">const</span> idx = PRODUCTS.<span class="fn">findIndex</span>(p => p.id === id);
+  <span class="kw">if</span> (idx >= <span class="val">0</span>) {
+    PRODUCTS[idx] = { id, ...data };
+    <span class="fn">sauvegarderProduits</span>();
+    <span class="fn">renderProducts</span>(PRODUCTS);
+  }
+}
+
+<span class="com">// DELETE — Supprimer</span>
+<span class="kw">function</span> <span class="fn">supprimerProduit</span>(id) {
+  <span class="kw">const</span> idx = PRODUCTS.<span class="fn">findIndex</span>(p => p.id === id);
+  <span class="kw">if</span> (idx >= <span class="val">0</span>) {
+    PRODUCTS.<span class="fn">splice</span>(idx, <span class="val">1</span>);
+    <span class="fn">sauvegarderProduits</span>();
+    <span class="fn">renderProducts</span>(PRODUCTS);
+  }
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/API/FileReader" class="lien-ressource" target="_blank" rel="noopener">MDN — FileReader API (upload image en base64)</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex" class="lien-ressource" target="_blank" rel="noopener">MDN — Array.findIndex()</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/splice" class="lien-ressource" target="_blank" rel="noopener">MDN — Array.splice()</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PHASE 4 — QUALITÉ & STANDARDS
+    ============================================================ -->
+    <section
+      id="section-phase-4"
+      class="section-guide"
+      aria-labelledby="phase4-titre"
+      role="region"
+    >
+      <div class="conteneur">
+        <div class="titre-phase fade-in" style="background: rgba(139,26,46,0.08); border-color: rgba(232,74,106,0.25);">
+          <div class="phase-badge" style="background: var(--grenat-v);" aria-hidden="true">4</div>
+          <div class="titre-phase-texte">
+            <span class="titre-phase-label" style="color: var(--grenat-v);">Phase 4</span>
+            <span class="titre-phase-nom">Qualité, accessibilité & standards</span>
+          </div>
+          <span class="temps-badge">⏱ ~12h</span>
+        </div>
+
+        <!-- ÉTAPE 12 -->
+        <details class="bloc-etape etape-p4 fade-in" id="etape-12">
+          <summary class="etape-header" aria-label="Étape 12 : Accessibilité WCAG 2.2">
+            <div class="etape-numero" aria-hidden="true">12</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 4 · Accessibilité</span>
+              <h3 class="etape-titre">Accessibilité WCAG 2.2 — Niveau AA</h3>
+              <p class="etape-description">Rendre l'application accessible à tous : navigation clavier, lecteurs d'écran, contrastes.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 3–4 h</span>
+                <span class="meta-pill">♿ Livrable : score 100% Lighthouse</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Checklist accessibilité</p>
+                  <ul class="liste-guide">
+                    <li>Lien <strong>"Aller au contenu"</strong> (skip navigation) en début de page</li>
+                    <li>Tous les <strong>textes ≥ 4.5:1</strong> de ratio de contraste (AA)</li>
+                    <li>Focus <strong>visible et esthétique</strong> sur tous les éléments interactifs</li>
+                    <li>Toutes les images avec <strong>attribut alt</strong> pertinent</li>
+                    <li>Chaque champ de formulaire avec un <strong>label associé</strong></li>
+                    <li>Navigation complète au <strong>clavier</strong> (Tab, Enter, Escape, flèches)</li>
+                    <li>Modals : focus <strong>piégé</strong> à l'intérieur, fermeture par Escape</li>
+                    <li><strong>lang="fr"</strong> sur la balise html</li>
+                    <li>Titres <strong>hiérarchisés</strong> (h1 unique, puis h2, h3...)</li>
+                    <li>Éléments <code>aria-label</code> sur boutons sans texte visible</li>
+                    <li><strong>prefers-reduced-motion</strong> : réduire les animations si demandé</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Focus visible (CSS)</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">CSS</span></div>
+                    <pre><code><span class="com">/* Focus visible pour tous les éléments */</span>
+<span class="sel">:focus-visible</span> {
+  outline: <span class="val">2px solid</span> <span class="kw">var</span>(--gold);
+  outline-offset: <span class="val">3px</span>;
+  border-radius: <span class="val">3px</span>;
+}
+
+<span class="com">/* Annuler le focus par clic (pas clavier) */</span>
+<span class="sel">:focus:not(:focus-visible)</span> {
+  outline: <span class="val">none</span>;
+}
+
+<span class="com">/* Réduction de mouvement obligatoire */</span>
+<span class="sel">@media (prefers-reduced-motion: reduce)</span> {
+  <span class="sel">*, *::before, *::after</span> {
+    animation-duration: <span class="val">0.01ms !important</span>;
+    transition-duration: <span class="val">0.01ms !important</span>;
+  }
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://www.w3.org/WAI/WCAG22/quickref/" class="lien-ressource" target="_blank" rel="noopener">W3C — WCAG 2.2 Quick Reference</a></li>
+                <li><a href="https://accessibilite.numerique.gouv.fr/" class="lien-ressource" target="_blank" rel="noopener">RGAA — Référentiel Général d'Accessibilité (France)</a></li>
+                <li><a href="https://webaim.org/resources/contrastchecker/" class="lien-ressource" target="_blank" rel="noopener">WebAIM — Vérificateur de contraste</a></li>
+                <li><a href="https://www.deque.com/axe/devtools/" class="lien-ressource" target="_blank" rel="noopener">axe DevTools — Extension Chrome d'audit d'accessibilité</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 13 -->
+        <details class="bloc-etape etape-p4 fade-in" id="etape-13">
+          <summary class="etape-header" aria-label="Étape 13 : SEO et référencement">
+            <div class="etape-numero" aria-hidden="true">13</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 4 · SEO</span>
+              <h3 class="etape-titre">SEO & Référencement naturel</h3>
+              <p class="etape-description">Optimiser la page pour les moteurs de recherche : meta tags, Open Graph, Schema.org.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 2–3 h</span>
+                <span class="meta-pill">🔍 Livrable : meta SEO complets</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">HTML — Head SEO complet</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="com">&lt;!-- SEO de base --&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="att-val">"description"</span> <span class="attr">content</span>=<span class="att-val">"CHRONO PRESTIGE — Haute horlogerie de luxe depuis 1892. Découvrez notre collection exclusive de montres d'exception."</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="att-val">"keywords"</span> <span class="attr">content</span>=<span class="att-val">"montres luxe, horlogerie, prestige, haute horlogerie"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="att-val">"robots"</span> <span class="attr">content</span>=<span class="att-val">"index, follow"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="att-val">"canonical"</span> <span class="attr">href</span>=<span class="att-val">"https://chrono-prestige.fr/"</span> <span class="tag">/&gt;</span>
+
+<span class="com">&lt;!-- Open Graph (réseaux sociaux) --&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="att-val">"og:type"</span> <span class="attr">content</span>=<span class="att-val">"website"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="att-val">"og:title"</span> <span class="attr">content</span>=<span class="att-val">"CHRONO PRESTIGE | Haute Horlogerie de Luxe"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="att-val">"og:description"</span> <span class="attr">content</span>=<span class="att-val">"Maison de haute horlogerie..."</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="att-val">"og:image"</span> <span class="attr">content</span>=<span class="att-val">"https://chrono-prestige.fr/og-image.jpg"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="att-val">"og:locale"</span> <span class="attr">content</span>=<span class="att-val">"fr_FR"</span> <span class="tag">/&gt;</span>
+
+<span class="com">&lt;!-- Twitter Card --&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="att-val">"twitter:card"</span> <span class="attr">content</span>=<span class="att-val">"summary_large_image"</span> <span class="tag">/&gt;</span>
+
+<span class="com">&lt;!-- Schema.org JSON-LD --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">type</span>=<span class="att-val">"application/ld+json"</span><span class="tag">&gt;</span>
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "CHRONO PRESTIGE",
+  "description": "Maison de haute horlogerie de luxe",
+  "url": "https://chrono-prestige.fr",
+  "foundingDate": "1892",
+  "priceRange": "€€€€"
+}
+<span class="tag">&lt;/script&gt;</span></code></pre>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://schema.org/Store" class="lien-ressource" target="_blank" rel="noopener">Schema.org — Type "Store" pour e-commerce</a></li>
+                <li><a href="https://developers.google.com/search/docs/appearance/structured-data" class="lien-ressource" target="_blank" rel="noopener">Google — Données structurées (JSON-LD)</a></li>
+                <li><a href="https://ogp.me/" class="lien-ressource" target="_blank" rel="noopener">Open Graph Protocol — Documentation officielle</a></li>
+                <li><a href="https://search.google.com/test/rich-results" class="lien-ressource" target="_blank" rel="noopener">Google — Tester les résultats enrichis</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 14 -->
+        <details class="bloc-etape etape-p4 fade-in" id="etape-14">
+          <summary class="etape-header" aria-label="Étape 14 : Performance et optimisation">
+            <div class="etape-numero" aria-hidden="true">14</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 4 · Performance</span>
+              <h3 class="etape-titre">Performance & optimisation</h3>
+              <p class="etape-description">Atteindre un score Lighthouse 100/100 en performance, bonnes pratiques et SEO.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 3–4 h</span>
+                <span class="meta-pill">🚀 Livrable : Lighthouse 100/100</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Optimisation images</p>
+                  <ul class="liste-guide">
+                    <li>Format <strong>WebP</strong> (30-50% plus léger que JPEG)</li>
+                    <li>Attribut <code>loading="lazy"</code> sur toutes les images hors viewport</li>
+                    <li>Attributs <code>width</code> et <code>height</code> pour éviter le CLS (Cumulative Layout Shift)</li>
+                    <li>Attribut <code>decoding="async"</code> pour décoder en parallèle</li>
+                    <li>Images redimensionnées au bon format avant import</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Optimisation CSS/JS</p>
+                  <ul class="liste-guide">
+                    <li><code>defer</code> sur les scripts JavaScript non critiques</li>
+                    <li><code>preconnect</code> pour les domaines externes (fonts, CDN)</li>
+                    <li><code>display=swap</code> sur Google Fonts (évite le FOIT)</li>
+                    <li>CSS critique inline dans le <code>&lt;head&gt;</code></li>
+                    <li>Supprimer le CSS Bootstrap non utilisé (PurgeCSS en prod)</li>
+                    <li>Éviter les animations coûteuses (préférer <code>transform</code> et <code>opacity</code>)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Images avec attributs de performance</p>
+              <div class="bloc-code">
+                <div class="code-entete">
+                  <span class="code-lang">HTML — Images optimisées</span>
+                  <button class="btn-copier" onclick="copierCode(this)" aria-label="Copier ce code">Copier</button>
+                </div>
+                <pre><code><span class="com">&lt;!-- Image hero (critique — PAS de lazy) --&gt;</span>
+<span class="tag">&lt;img</span>
+  <span class="attr">src</span>=<span class="att-val">"images/hero-montre.webp"</span>
+  <span class="attr">alt</span>=<span class="att-val">"Montre Submariner Noir — CHRONO PRESTIGE"</span>
+  <span class="attr">width</span>=<span class="att-val">"600"</span>
+  <span class="attr">height</span>=<span class="att-val">"600"</span>
+  <span class="attr">fetchpriority</span>=<span class="att-val">"high"</span>
+<span class="tag">/&gt;</span>
+
+<span class="com">&lt;!-- Images catalogue (lazy loading) --&gt;</span>
+<span class="tag">&lt;img</span>
+  <span class="attr">src</span>=<span class="att-val">"images/montre-01.webp"</span>
+  <span class="attr">alt</span>=<span class="att-val">"Chronos Geneva Submariner Noir 41mm — 12 500 €"</span>
+  <span class="attr">width</span>=<span class="att-val">"400"</span>
+  <span class="attr">height</span>=<span class="att-val">"400"</span>
+  <span class="attr">loading</span>=<span class="att-val">"lazy"</span>
+  <span class="attr">decoding</span>=<span class="att-val">"async"</span>
+<span class="tag">/&gt;</span></code></pre>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://pagespeed.web.dev/" class="lien-ressource" target="_blank" rel="noopener">PageSpeed Insights — Analyser les performances</a></li>
+                <li><a href="https://web.dev/learn/performance/" class="lien-ressource" target="_blank" rel="noopener">web.dev — Cours complet sur la performance web</a></li>
+                <li><a href="https://squoosh.app/" class="lien-ressource" target="_blank" rel="noopener">Squoosh — Compresser les images en WebP</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Attributes/loading" class="lien-ressource" target="_blank" rel="noopener">MDN — Attribut loading (lazy)</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 15 -->
+        <details class="bloc-etape etape-p4 fade-in" id="etape-15">
+          <summary class="etape-header" aria-label="Étape 15 : Tests et validation">
+            <div class="etape-numero" aria-hidden="true">15</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 4 · Tests</span>
+              <h3 class="etape-titre">Tests, Validation W3C & Lighthouse</h3>
+              <p class="etape-description">Valider la conformité HTML/CSS, tester l'accessibilité et obtenir 100% sur tous les scores Lighthouse.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 3–4 h</span>
+                <span class="meta-pill">✅ Livrable : rapport Lighthouse 100</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Outils de validation</p>
+                  <ul class="liste-guide">
+                    <li><strong>W3C Validator</strong> — validator.w3.org : zéro erreur HTML</li>
+                    <li><strong>W3C CSS Validator</strong> — jigsaw.w3.org : zéro erreur CSS</li>
+                    <li><strong>Lighthouse</strong> (DevTools Chrome) : 4 × 100/100</li>
+                    <li><strong>axe DevTools</strong> — extension Chrome : zéro violation</li>
+                    <li><strong>Wave</strong> — wave.webaim.org : zéro erreur d'accessibilité</li>
+                    <li><strong>PageSpeed Insights</strong> : Core Web Vitals au vert</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Tests cross-browser</p>
+                  <ul class="liste-guide">
+                    <li><strong>Chrome</strong> ≥ 115 — navigateur principal</li>
+                    <li><strong>Firefox</strong> ≥ 115 — compatibilité CSS</li>
+                    <li><strong>Safari</strong> — attention au <code>backdrop-filter</code></li>
+                    <li><strong>Edge</strong> — moteur Chromium, similaire à Chrome</li>
+                    <li><strong>Mobile iOS</strong> — Safari mobile (vrai appareil ou simulateur)</li>
+                    <li><strong>Android Chrome</strong> — outil responsive DevTools (320px → 1400px)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bloc-astuce succes">
+                <p class="astuce-titre">🏆 Objectif : 4 × 100 Lighthouse</p>
+                <p class="astuce-texte">Ouvrez Chrome DevTools (F12) → onglet <strong>Lighthouse</strong> → cochez les 4 catégories → cliquez <strong>"Analyser la page"</strong>. <br> Le rapport détaille chaque amélioration à faire. <br> Visez <strong>Performance, Accessibilité, Bonnes pratiques et SEO à 100</strong> avant votre présentation jury.</p>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://validator.w3.org/" class="lien-ressource" target="_blank" rel="noopener">W3C HTML Validator</a></li>
+                <li><a href="https://jigsaw.w3.org/css-validator/" class="lien-ressource" target="_blank" rel="noopener">W3C CSS Validator</a></li>
+                <li><a href="https://wave.webaim.org/" class="lien-ressource" target="_blank" rel="noopener">WAVE — Évaluateur d'accessibilité</a></li>
+                <li><a href="https://developer.chrome.com/docs/lighthouse/" class="lien-ressource" target="_blank" rel="noopener">Google — Documentation Lighthouse</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PHASE 5 — DÉPLOIEMENT & PRÉSENTATION JURY
+    ============================================================ -->
+    <section
+      id="section-phase-5"
+      class="section-guide"
+      aria-labelledby="phase5-titre"
+      role="region"
+      style="background: var(--carbone);"
+    >
+      <div class="conteneur">
+        <div class="titre-phase fade-in" style="background: rgba(74,26,139,0.08); border-color: rgba(138,74,219,0.25);">
+          <div class="phase-badge" style="background: var(--violet-v);" aria-hidden="true">5</div>
+          <div class="titre-phase-texte">
+            <span class="titre-phase-label" style="color: var(--violet-v);">Phase 5</span>
+            <span class="titre-phase-nom">Déploiement & présentation jury</span>
+          </div>
+          <span class="temps-badge">⏱ ~8h</span>
+        </div>
+
+        <!-- ÉTAPE 16 -->
+        <details class="bloc-etape etape-p5 fade-in" id="etape-16">
+          <summary class="etape-header" aria-label="Étape 16 : Débogage final">
+            <div class="etape-numero" aria-hidden="true">16</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 5 · Finalisation</span>
+              <h3 class="etape-titre">Débogage final & Recette complète</h3>
+              <p class="etape-description">Parcourir l'application de A à Z en testant chaque fonctionnalité, corriger les derniers bugs.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 2–3 h</span>
+                <span class="meta-pill">🐛 Livrable : application sans bug</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <p class="sous-section-titre">Checklist de recette finale</p>
+              <ul class="liste-guide">
+                <li>✅ La navbar est fixe, se distingue au scroll, le hamburger fonctionne sur mobile</li>
+                <li>✅ Le hero s'affiche correctement sur toutes les résolutions (de 320px à 1920px)</li>
+                <li>✅ La recherche et les filtres catégorie fonctionnent en temps réel</li>
+                <li>✅ L'ajout au panier met à jour le compteur, ouvre l'offcanvas, calcule le total</li>
+                <li>✅ La wishlist est persistante (rechargez la page, les éléments sont toujours là)</li>
+                <li>✅ L'inscription crée un compte, la connexion affiche le nom dans la navbar</li>
+                <li>✅ L'admin : login, ajout, modification, suppression d'un produit</li>
+                <li>✅ La newsletter et le formulaire contact affichent une confirmation</li>
+                <li>✅ Le footer est complet avec tous les liens</li>
+                <li>✅ Aucune erreur dans la console (F12 → Console)</li>
+                <li>✅ Le rapport Lighthouse est 100/100/100/100</li>
+                <li>✅ W3C Validator HTML et CSS : zéro erreur</li>
+              </ul>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://developer.chrome.com/docs/devtools/" class="lien-ressource" target="_blank" rel="noopener">Chrome DevTools — Documentation complète</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Tools" class="lien-ressource" target="_blank" rel="noopener">Firefox DevTools — MDN</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 17 -->
+        <details class="bloc-etape etape-p5 fade-in" id="etape-17">
+          <summary class="etape-header" aria-label="Étape 17 : Déploiement en ligne">
+            <div class="etape-numero" aria-hidden="true">17</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 5 · Déploiement</span>
+              <h3 class="etape-titre">Déploiement en ligne</h3>
+              <p class="etape-description">Mettre l'application en ligne sur un hébergeur gratuit pour la présenter en direct au jury.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 1–2 h</span>
+                <span class="meta-pill">🌐 Livrable : URL en ligne</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Options d'hébergement gratuit</p>
+                  <ul class="liste-guide">
+                    <li><strong>GitHub Pages</strong> — déploiement direct depuis un dépôt GitHub (recommandé)</li>
+                    <li><strong>Netlify</strong> — drag & drop du dossier, HTTPS automatique</li>
+                    <li><strong>Vercel</strong> — déploiement depuis GitHub, preview instantanée</li>
+                    <li><strong>Cloudflare Pages</strong> — CDN mondial, très rapide</li>
+                    <li><strong>InfinityFree</strong> — hébergement PHP (si besoin d'un backend)</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Déploiement GitHub Pages</p>
+                  <div class="bloc-code">
+                    <div class="code-entete"><span class="code-lang">Terminal</span></div>
+                    <pre><code><span class="com"># 1. Pousser le code sur GitHub</span>
+git add .
+git commit -m <span class="str">"✨ Version finale CHRONO PRESTIGE"</span>
+git push origin main
+
+<span class="com"># 2. Dans GitHub : Settings
+#    → Pages → Source: Deploy from branch
+#    → Branch: main / root
+#    → Save</span>
+
+<span class="com"># 3. URL : https://pythonmandu83.github.io/REPO</span></code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://pages.github.com/" class="lien-ressource" target="_blank" rel="noopener">GitHub Pages — Guide de démarrage</a></li>
+                <li><a href="https://www.netlify.com/" class="lien-ressource" target="_blank" rel="noopener">Netlify — Déploiement gratuit</a></li>
+                <li><a href="https://vercel.com/" class="lien-ressource" target="_blank" rel="noopener">Vercel — Déploiement continu</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- ÉTAPE 18 -->
+        <details class="bloc-etape etape-p5 fade-in" id="etape-18">
+          <summary class="etape-header" aria-label="Étape 18 : Préparation de la présentation jury">
+            <div class="etape-numero" aria-hidden="true">18</div>
+            <div class="etape-info">
+              <span class="etape-phase-label">Phase 5 · Jury CCP1</span>
+              <h3 class="etape-titre">Préparation de la présentation jury CCP 1</h3>
+              <p class="etape-description">Structurer votre présentation, anticiper les questions, maîtriser la démonstration live.</p>
+              <div class="etape-meta">
+                <span class="meta-pill">⏱ 5–6 h de préparation</span>
+                <span class="meta-pill">🏆 Livrable : présentation réussie !</span>
+              </div>
+            </div>
+            <div class="chevron-toggle" aria-hidden="true">▼</div>
+          </summary>
+
+          <div class="etape-corps">
+            <div class="etape-corps-inner">
+              <div class="deux-col">
+                <div>
+                  <p class="sous-section-titre">Structure de la présentation (20 min)</p>
+                  <ul class="liste-guide">
+                    <li><strong>0–2 min</strong> : Présentation personnelle, contexte du projet CHRONO PRESTIGE</li>
+                    <li><strong>2–5 min</strong> : Analyse du besoin, personas, fonctionnalités choisies</li>
+                    <li><strong>5–8 min</strong> : Démonstration live de l'interface (parcours utilisateur)</li>
+                    <li><strong>8–12 min</strong> : Revue du code source : HTML5 sémantique, CSS, JS</li>
+                    <li><strong>12–15 min</strong> : Accessibilité (ARIA, Lighthouse), SEO, performance</li>
+                    <li><strong>15–17 min</strong> : Interface Admin et CRUD (démonstration)</li>
+                    <li><strong>17–20 min</strong> : Difficultés rencontrées, solutions apportées, apprentissages</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="sous-section-titre">Questions fréquentes du jury</p>
+                  <ul class="liste-guide">
+                    <li>Pourquoi avez-vous choisi Bootstrap plutôt qu'un CSS pur ?</li>
+                    <li>Comment fonctionne la persistance du panier entre les sessions ?</li>
+                    <li>Expliquez-moi le système CRUD de votre interface admin.</li>
+                    <li>Qu'est-ce qu'un rôle ARIA et pourquoi l'utilisez-vous ?</li>
+                    <li>Quel est le ratio de contraste minimum requis par WCAG ?</li>
+                    <li>Comment avez-vous optimisé les performances de votre page ?</li>
+                    <li>Quelle différence entre <code>localStorage</code> et <code>sessionStorage</code> ?</li>
+                    <li>Comment géreriez-vous l'authentification en production réelle ?</li>
+                    <li>Qu'est-ce qu'un <code>IntersectionObserver</code> et à quoi ça sert ici ?</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bloc-astuce succes">
+                <p class="astuce-titre">🎯 Conseil d'or pour le jour J</p>
+                <p class="astuce-texte"><strong>Préparez un backup hors-ligne</strong> de votre projet sur une clé USB. <br> Les problèmes de réseau existent ! <br> Testez votre présentation à voix haute au moins 3 fois avant le jury. <br> Connaissez votre code par cœur — le jury aimera que vous puissiez expliquer chaque ligne.</p>
+              </div>
+
+              <div class="bloc-astuce">
+                <p class="astuce-titre">📁 Dossier de présentation à préparer</p>
+                <p class="astuce-texte">Imprimez ou préparez en PDF : <br> 1) la capture du rapport Lighthouse 100/100, <br> 2) la capture W3C Validator sans erreur, <br> 3) vos wireframes Figma, <br> 4) le schéma des fonctionnalités. <br> Ces éléments montrent votre rigueur professionnelle au jury.</p>
+              </div>
+
+              <p class="sous-section-titre">Liens de cours</p>
+              <ul class="liste-ressources">
+                <li><a href="https://www.francecompetences.fr/recherche/rncp/37674/" class="lien-ressource" target="_blank" rel="noopener">France Compétences — Référentiel DWWM (attendus du jury)</a></li>
+                <li><a href="https://developer.mozilla.org/fr/docs/Learn" class="lien-ressource" target="_blank" rel="noopener">MDN Learn — Réviser tous les concepts du web</a></li>
+                <li><a href="https://javascript.info/" class="lien-ressource" target="_blank" rel="noopener">JavaScript.info — Référence JavaScript moderne</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONCLUSION MOTIVANTE
+    ============================================================ -->
+    <section
+      id="conclusion"
+      class="section-guide"
+      aria-labelledby="conclusion-titre"
+      role="region"
+    >
+      <div class="conclusion-bg" aria-hidden="true"></div>
+      <div class="conteneur">
+        <div class="conclusion-contenu fade-in">
+          <span class="conclusion-icone" aria-hidden="true">🏆</span>
+          <h2 class="conclusion-titre" id="conclusion-titre">
+            Vous êtes <em>prêt·e</em><br>à conquérir votre jury.
+          </h2>
+          <div class="ligne-or centre"></div>
+
+          <p class="conclusion-texte">
+            "Le succès, c'est aller d'échec en échec sans perdre son enthousiasme."
+          </p>
+
+          <p class="conclusion-inspiration">
+            Chaque ligne de code que vous avez écrite pour CHRONO PRESTIGE n'est pas seulement
+            une fonctionnalité de plus <br> — c'est la preuve concrète de votre transformation en <br>
+            <strong style="color: var(--or)">développeur·euse web professionnel·le</strong>. <br>
+            Vous avez maîtrisé HTML5, CSS3, Bootstrap, JavaScript, l'accessibilité et les performances. <br>
+            Vous avez construit quelque chose dont vous pouvez être <em>fier·e</em>. <br>
+            Le jury va voir le fruit de vos efforts — montrez-leur avec confiance et passion.
+          </p>
+
+          <div class="grille-conseils">
+            <div class="conseil-carte">
+              <span class="conseil-emoji" aria-hidden="true">💪</span>
+              <p class="conseil-titre">Ayez confiance en vous</p>
+              <p class="conseil-texte">Vous connaissez votre projet mieux que quiconque dans cette salle. Parlez avec conviction.</p>
+            </div>
+            <div class="conseil-carte">
+              <span class="conseil-emoji" aria-hidden="true">🎯</span>
+              <p class="conseil-titre">Racontez votre histoire</p>
+              <p class="conseil-texte">Expliquez vos choix techniques, vos défis, vos solutions. Le jury veut comprendre votre raisonnement.</p>
+            </div>
+            <div class="conseil-carte">
+              <span class="conseil-emoji" aria-hidden="true">🌟</span>
+              <p class="conseil-titre">Montrez votre passion</p>
+              <p class="conseil-texte">L'enthousiasme est contagieux. Si vous aimez ce que vous avez créé, le jury le ressentira.</p>
+            </div>
+            <div class="conseil-carte">
+              <span class="conseil-emoji" aria-hidden="true">📚</span>
+              <p class="conseil-titre">Continuez à apprendre</p>
+              <p class="conseil-texte">Ce projet est un début. Le monde du web évolue sans cesse — votre curiosité est votre plus grand atout.</p>
+            </div>
+          </div>
+
+          <p style="font-size: 1.1rem; color: var(--or); font-family: var(--font-alt); font-style: italic; margin-top: 2rem;">
+            MODE 83 croit en vous. Allez briller. ✨
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================
+       FOOTER — role="contentinfo"
+  ======================================== -->
+  <footer id="pied-page" role="contentinfo">
+    <div class="conteneur">
+      <div class="footer-interne">
+        <div>
+          <p class="footer-logo"><span>MODE</span> 83</p>
+          <p class="footer-texte">Centre de formation numérique · Draguignan (83)</p>
+        </div>
+        <nav class="footer-liens" aria-label="Liens du pied de page">
+          <a href="https://developer.mozilla.org/fr/" target="_blank" rel="noopener">MDN Web Docs</a>
+          <a href="https://getbootstrap.com/docs/5.3/" target="_blank" rel="noopener">Bootstrap 5</a>
+          <a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C Validator</a>
+          <a href="#contenu-principal">Retour en haut</a>
+        </nav>
+        <p class="footer-texte">
+          <span aria-label="Copyright">©</span>
+          <span id="annee"></span> · Guide DWWM CCP1 · Formation niveau 5
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================
+       BOUTON RETOUR EN HAUT
+  ======================================== -->
+  <button
+    id="btn-haut"
+    aria-label="Retour en haut de la page"
+    title="Retour en haut"
+  >
+    <svg aria-hidden="true" focusable="false">
+      <circle />
+      <circle class="progression" id="cercle-progression" />
+    </svg>
+    <span aria-hidden="true" style="position:relative;z-index:2;font-size:1.1rem">↑</span>
+  </button>
+
+  <!-- ========================================
+       JAVASCRIPT
+  ======================================== -->
+  <script src="js/script.js"></script>
+  <script>
+    // Récupère l'année actuelle du système
+    const anneeActuelle = new Date().getFullYear();
+
+    // Insère l'année dans l'élément HTML
+    document.getElementById("annee").textContent = anneeActuelle;
+  </script>
+  <script>
+    
+  </script>
+
+</body>
+</html>
